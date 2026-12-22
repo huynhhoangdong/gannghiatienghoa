@@ -1,0 +1,868 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Phân biệt từ gần nghĩa</title>
+<meta name="claude:search" content="Ứng dụng luyện tập tiếng Trung cho người Việt: chọn từ đúng điền vào chỗ trống trong các nhóm từ gần nghĩa dễ nhầm, trình độ HSK1 đến HSK6, như 会 能 可以, 才 就, 突然 忽然, 居然 竟然, 制定 制订. Mỗi câu chỉ có một đáp án đúng; bấm chọn xong sẽ hiện đáp án đúng và so sánh cách dùng các từ còn lại kèm ví dụ. Lọc theo nhóm từ, có thể tự thêm câu hỏi. Giao diện xanh chàm, chữ Hán lớn.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Serif+SC:wght@600&display=swap">
+<style>
+/* Layout: one centered column. Sentence in large serif hanzi is the focal point; options below as tappable tiles; explanations open under the question after an answer. */
+:root {
+  --bg: #EEF2F4;
+  --surface: #FFFFFF;
+  --ink: #17212B;
+  --muted: #566573;
+  --line: #D3DCE2;
+  --accent: #2B4C9B;
+  --accent-ink: #FFFFFF;
+  --ok: #1D7A4B;
+  --bad: #B3372F;
+  --font-han: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F161D; --surface: #17212B; --ink: #E7EDF2; --muted: #9AA9B6; --line: #2A3745;
+    --accent: #8FA9EE; --accent-ink: #0F161D; --ok: #5CC38A; --bad: #F08C82;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F161D; --surface: #17212B; --ink: #E7EDF2; --muted: #9AA9B6; --line: #2A3745;
+  --accent: #8FA9EE; --accent-ink: #0F161D; --ok: #5CC38A; --bad: #F08C82;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.6;
+  padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+header { display: flex; align-items: center; gap: 14px; }
+.seal {
+  flex: none; width: 48px; height: 48px; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+  display: grid; place-items: center; font: 600 26px/1 var(--font-han);
+}
+h1 { margin: 0; font-size: 1.35rem; line-height: 1.25; text-wrap: balance; }
+header p { margin: 2px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.tab {
+  background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; margin-bottom: -1px;
+  color: var(--muted); font-weight: 500;
+}
+.tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+
+.bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.progress { flex: 1 1 140px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; min-width: 100px; }
+.progress i { display: block; height: 100%; background: var(--accent); transition: width .25s; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px;
+  font-size: 0.85rem; color: var(--ink);
+}
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px max(16px, 4vw); display: flex; flex-direction: column; gap: 18px; }
+.gtag { color: var(--muted); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.lvl { display: inline-block; background: var(--accent); color: var(--accent-ink); border-radius: 4px; padding: 0 7px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0; margin-right: 8px; }
+select { width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font: inherit; color: inherit; }
+.sentence { margin: 0; font: 600 clamp(1.5rem, 6vw, 2rem)/1.7 var(--font-han); text-wrap: balance; overflow-wrap: anywhere; }
+.blank { display: inline-block; min-width: 2.6em; border-bottom: 3px solid var(--accent); text-align: center; line-height: 1.3; margin: 0 4px; }
+.blank.ok { color: var(--ok); border-bottom-color: var(--ok); }
+.blank.bad { color: var(--bad); border-bottom-color: var(--bad); }
+
+.opts { display: flex; flex-wrap: wrap; gap: 10px; }
+.opt {
+  min-width: 96px; flex: 1 1 96px; max-width: 200px; background: var(--bg); border: 2px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; display: flex; flex-direction: column; align-items: center; gap: 0; line-height: 1.3;
+}
+.opt .han { font: 600 1.6rem/1.3 var(--font-han); }
+.opt .py { color: var(--muted); font-size: 0.82rem; }
+.opt:not(:disabled):hover { border-color: var(--accent); }
+.opt:disabled { cursor: default; }
+.opt.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--surface)); }
+.opt.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, var(--surface)); }
+.opt.dim { opacity: .6; }
+
+.verdict { font-weight: 600; font-size: 1.05rem; }
+.verdict.ok { color: var(--ok); }
+.verdict.bad { color: var(--bad); }
+.trans { margin: -6px 0 0; color: var(--muted); }
+.notes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.note { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: 4px 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.note.correct { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 9%, var(--surface)); }
+.note .w { font: 600 1.35rem/1.3 var(--font-han); }
+.note .py { display: block; color: var(--muted); font-size: 0.8rem; }
+.note p { margin: 0; overflow-wrap: anywhere; }
+.nb { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ex { display: flex; flex-direction: column; gap: 0; padding-left: 10px; border-left: 3px solid var(--line); }
+.note.correct .ex { border-left-color: var(--ok); }
+.ex .zh { font: 600 1.05rem/1.5 var(--font-han); overflow-wrap: anywhere; }
+.ex .vi { color: var(--muted); font-size: 0.85rem; }
+.pinyin { margin: -10px 0 0; color: var(--muted); font-size: 0.98rem; line-height: 1.5; overflow-wrap: anywhere; }
+.ex .pz { color: var(--muted); font-size: 0.85rem; line-height: 1.4; overflow-wrap: anywhere; }
+.tgl { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--muted); font-weight: 400; cursor: pointer; align-self: flex-start; }
+.tgl input { width: 16px; height: 16px; accent-color: var(--accent); }
+.hl { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.note.correct .hl { color: var(--ok); }
+.tag { display: inline-block; background: var(--ok); color: var(--bg); border-radius: 4px; padding: 0 6px; font-size: 0.72rem; font-weight: 600; margin-bottom: 2px; }
+
+.btn {
+  align-self: flex-start; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px; padding: 10px 20px; font-weight: 600;
+}
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+.big { font: 600 2.4rem/1.2 var(--font-han); }
+
+/* form */
+form { display: flex; flex-direction: column; gap: 14px; }
+label, .lbl { font-weight: 500; font-size: 0.9rem; }
+.hint { color: var(--muted); font-size: 0.82rem; font-weight: 400; }
+input[type="text"], textarea {
+  width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px;
+}
+textarea { resize: vertical; min-height: 60px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.orow { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 10px; align-items: start; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
+.orow .fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.orow .fields .wide { grid-column: 1 / -1; }
+.orow input[type="radio"] { margin-top: 12px; width: 18px; height: 18px; accent-color: var(--accent); }
+.rm { background: none; border: 0; color: var(--muted); text-decoration: underline; justify-self: start; padding: 0; font-size: 0.82rem; }
+.msg { min-height: 1.4em; font-weight: 500; }
+.msg.err { color: var(--bad); }
+.msg.good { color: var(--ok); }
+.list { display: flex; flex-direction: column; gap: 8px; }
+.item { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.item span { min-width: 0; overflow-wrap: anywhere; font-family: var(--font-han); font-weight: 600; }
+.item small { display: block; color: var(--muted); font: 400 0.78rem var(--font-body); }
+.del { flex: none; background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; color: var(--muted); }
+.del.sure { border-color: var(--bad); color: var(--bad); }
+h2 { margin: 0; font-size: 1.05rem; }
+@media (max-width: 480px) {
+  .note { grid-template-columns: 1fr; }
+  .orow .fields { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .progress i { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="seal" aria-hidden="true">近</div>
+    <div>
+      <h1>Phân biệt từ gần nghĩa</h1>
+      <p>Chọn từ đúng điền vào chỗ trống, có pinyin, rồi xem cách dùng của từng từ gần nghĩa.</p>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-practice" aria-selected="true" aria-controls="panel-practice">Luyện tập</button>
+    <button class="tab" role="tab" id="tab-add" aria-selected="false" aria-controls="panel-add">Thêm câu hỏi</button>
+  </div>
+
+  <main id="panel-practice" role="tabpanel" aria-labelledby="tab-practice"></main>
+
+  <main id="panel-add" role="tabpanel" aria-labelledby="tab-add" hidden>
+    <section class="card">
+      <h2>Tạo câu hỏi mới</h2>
+      <form id="qform" novalidate>
+        <div class="field">
+          <label for="f-sentence">Câu có chỗ trống <span class="hint">(gõ ＿＿ hoặc __ ở chỗ cần điền)</span></label>
+          <input type="text" id="f-sentence" autocomplete="off" placeholder="我＿＿开车,但是我没有车。">
+        </div>
+        <div class="field">
+          <label for="f-trans">Nghĩa tiếng Việt <span class="hint">(không bắt buộc)</span></label>
+          <input type="text" id="f-trans" autocomplete="off" placeholder="Tôi biết lái xe, nhưng tôi không có xe.">
+        </div>
+        <div class="field">
+          <label for="f-group">Nhóm <span class="hint">(không bắt buộc)</span></label>
+          <input type="text" id="f-group" autocomplete="off" placeholder="Câu của tôi">
+        </div>
+        <div class="lbl">Các đáp án <span class="hint">(chọn nút tròn ở đáp án đúng, thêm bao nhiêu đáp án cũng được)</span></div>
+        <div id="rows" class="list"></div>
+        <div class="row">
+          <button type="button" class="btn ghost" id="add-row">Thêm đáp án</button>
+          <button type="submit" class="btn">Lưu câu hỏi</button>
+        </div>
+        <div id="form-msg" class="msg" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+    <section class="card" style="margin-top:16px">
+      <h2>Câu hỏi của bạn <span id="custom-count" class="hint"></span></h2>
+      <div id="custom-list" class="list"></div>
+      <p class="hint" style="margin:0">Câu hỏi thêm vào được lưu trong trình duyệt này.</p>
+    </section>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.18.2/dist/index.js"></script>
+<script>
+/* Nội dung lấy từ các file tổng hợp từ gần nghĩa đính kèm (HSK1 đến HSK6), các cấp có cùng nhóm từ được gộp chung.
+   Dòng bắt đầu bằng # mở nhóm mới. Mỗi dòng từ: chữ|pinyin|giải thích|câu ví dụ (từ cần điền đặt trong 【】)|nghĩa.
+   Mỗi từ trong nhóm tạo một câu hỏi có đúng một đáp án; các từ còn lại của nhóm là đáp án nhiễu. */
+var RAW = `
+#会 · 能 · 可以
+会|huì|Biết làm nhờ học, rèn luyện; hoặc đoán khả năng xảy ra.|我【会】游泳。|Mình biết bơi.
+能|néng|Có khả năng (sức lực, điều kiện khách quan) hoặc được phép.|我头疼,今天不【能】去上课。|Mình đau đầu, hôm nay không thể đi học.
+可以|kěyǐ|Xin phép, cho phép, đề xuất (có thể…).|我【可以】进来吗?|Mình vào được không?
+#想 · 要
+想|xiǎng|Muốn (ý định nhẹ nhàng, mong ước) hoặc nhớ (người, nơi chốn).|我很【想】我的家人。|Mình rất nhớ gia đình.
+要|yào|Muốn (quyết tâm cao, yêu cầu trực tiếp), cần, hoặc sắp làm gì.|服务员,我【要】一碗面条。|Phục vụ ơi, cho tôi một bát mì.
+#知道 · 认识 · 了解
+知道|zhīdào|Biết một thông tin, sự việc, câu trả lời.|我不【知道】他住在哪儿。|Mình không biết anh ấy sống ở đâu.
+认识|rènshi|Quen biết người, địa điểm hoặc nhận biết chữ Hán.|他是我的新同学,我们昨天刚【认识】。|Anh ấy là bạn học mới, hôm qua chúng tôi mới quen nhau.
+知道|zhīdào|Biết thông tin bề mặt, sự kiện, tên tuổi, câu trả lời.|我【知道】他的名字。|Mình biết tên anh ấy.
+了解|liǎojiě|Hiểu rõ, nắm tường tận (tính cách, tình hình, văn hóa, chi tiết).|我很【了解】他的习惯。|Mình rất hiểu thói quen của anh ấy.
+#去 · 来
+去|qù|Đi, rời xa vị trí người nói.|我明天【去】北京。|Ngày mai mình đi Bắc Kinh.
+来|lái|Đến, tiến gần về phía người nói.|你【来】我家吧。|Bạn đến nhà mình đi.
+#不 · 没(有)
+不|bù|Phủ định hiện tại, tương lai, thói quen, ý muốn.|我【不】喝咖啡。|Mình không uống cà phê.
+没|méi|Phủ định hành động đã xảy ra trong quá khứ, hoặc phủ định 有.|昨天我【没】去。|Hôm qua mình không đi.
+#也 · 还 · 都 · 全 · 每
+也|yě|Cũng (tương đồng giữa hai chủ thể hoặc hai hành động).|我是学生,他【也】是学生。|Mình là học sinh, anh ấy cũng là học sinh.
+还|hái|Vẫn, còn, thêm (sự tiếp diễn hoặc bổ sung thêm).|我【还】想买一个。|Mình còn muốn mua thêm một cái.
+都|dōu|Phó từ, đứng trước động từ hoặc tính từ, chỉ tất cả.|我们【都】去。|Chúng tôi đều đi.
+全|quán|Vừa là phó từ vừa là định ngữ, đứng được trước danh từ: 全班, 全家.|【全】班都来了。|Cả lớp đều đến rồi.
+每|měi|Mỗi (đứng trước lượng từ, danh từ: 每天, 每个人).|【每】天我都学中文。|Mỗi ngày mình đều học tiếng Trung.
+都|dōu|Đều (phó từ đứng trước động từ, tính từ); thường đi cặp 每…都….|每天我【都】学中文。|Mỗi ngày mình đều học tiếng Trung.
+#二 · 两
+二|èr|Dùng khi đếm số, số thứ tự, ngày tháng, số điện thoại.|现在是【二】月。|Bây giờ là tháng Hai.
+两|liǎng|Dùng trước lượng từ: 两个, 两本, 两年.|我有【两】本书。|Mình có hai quyển sách.
+#年 · 岁
+年|nián|Năm (lịch, số năm học, làm việc).|我学了一【年】汉语。|Mình học tiếng Hán được một năm.
+岁|suì|Tuổi (người, động vật).|他十【岁】了。|Cậu ấy mười tuổi rồi.
+#时间 · 时候 · 小时
+时间|shíjiān|Thời lượng, khoảng thời gian (nhiều, ít, dài, ngắn).|我没有【时间】。|Mình không có thời gian.
+时候|shíhou|Thời điểm, lúc (…的时候).|吃饭的【时候】别说话。|Lúc ăn cơm đừng nói chuyện.
+时间|shíjiān|Thời gian nói chung (không đếm trực tiếp bằng số từ phía trước).|今天的【时间】不够用。|Hôm nay không đủ thời gian.
+小时|xiǎoshí|Tiếng đồng hồ, đếm được: 一个小时, 两个小时.|我等了半个【小时】。|Mình đã đợi nửa tiếng đồng hồ.
+#看 · 看见/看到
+看|kàn|Hành động nhìn, xem, đọc (chưa chắc thấy kết quả).|我在【看】书。|Mình đang đọc sách.
+看见/看到|kànjiàn / kàndào|Kết quả đã nhìn thấy rồi (见 thiên về thị giác tự nhiên; 到 nhấn mạnh đạt được mục tiêu nhìn thấy).|我【看见】他了。|Mình nhìn thấy anh ấy rồi.
+#听 · 听见/听到
+听|tīng|Hành động lắng nghe.|请【听】老师读。|Hãy nghe cô đọc.
+听见/听到|tīngjiàn / tīngdào|Kết quả đã nghe thấy (âm thanh lọt vào tai hoặc nghe được tin tức).|你【听见】了吗?|Bạn có nghe thấy không?
+#穿 · 戴
+穿|chuān|Mặc quần áo, đi giày tất (xỏ, trùm qua thân, chân).|天冷了,你要多【穿】衣服。|Trời lạnh rồi, bạn nhớ mặc thêm áo.
+戴|dài|Đội, đeo mũ, kính, đồng hồ, trang sức, khẩu trang (phụ kiện).|他【戴】着一副眼镜。|Anh ấy đeo một cặp kính.
+#再 · 又
+再|zài|Lặp lại hành động chưa xảy ra (tương lai, lời mời); hoặc nghĩa 'sau đó'.|明天【再】来吧。|Ngày mai lại đến nhé.
+又|yòu|Lặp lại hành động đã xảy ra rồi (quá khứ, hiện tại).|他昨天【又】迟到了。|Hôm qua anh ấy lại đến muộn.
+#刚 · 刚才
+刚|gāng|Phó từ, chỉ đứng sau chủ ngữ, trước động từ, không dùng với 不/没.|我【刚】下课。|Mình vừa tan học.
+刚才|gāngcái|Danh từ thời gian, đứng đầu câu hoặc sau chủ ngữ, phủ định được với 没.|【刚才】他没来。|Lúc nãy anh ấy không đến.
+#才 · 就
+才|cái|Nhấn mạnh hành động xảy ra muộn, chậm, khó khăn.|他九点【才】到。|Tận chín giờ anh ấy mới đến.
+就|jiù|Nhấn mạnh hành động xảy ra sớm, nhanh, thuận lợi.|他七点【就】到了。|Bảy giờ anh ấy đã đến rồi.
+#一点儿 · 有点儿
+一点儿|yìdiǎnr|Đứng sau động từ hoặc tính từ (mức độ nhẹ, so sánh, đề nghị nhẹ).|请你快【一点儿】!|Bạn nhanh một chút!
+有点儿|yǒudiǎnr|Đứng trước tính từ, thường mang ý phàn nàn nhẹ: hơi…|今天【有点儿】热。|Hôm nay hơi nóng.
+#次 · 遍
+次|cì|Số lần nói chung (không nhấn mạnh trọn vẹn).|我去过两【次】北京。|Mình đã đi Bắc Kinh hai lần.
+遍|biàn|Số lần trọn vẹn từ đầu đến cuối (đọc, nghe, xem, viết).|请再读一【遍】。|Hãy đọc lại một lượt từ đầu đến cuối.
+#还是 · 或者
+还是|háishi|Hay là, dùng trong câu hỏi lựa chọn.|你喝茶【还是】咖啡?|Bạn uống trà hay cà phê?
+或者|huòzhě|Hoặc là, dùng trong câu trần thuật.|喝茶【或者】咖啡都可以。|Trà hoặc cà phê đều được.
+#以前 · 以后
+以前|yǐqián|Trước khi, trước đây (đặt sau cụm động từ hoặc mốc thời gian).|睡觉【以前】,我要刷牙。|Trước khi ngủ, mình phải đánh răng.
+以后|yǐhòu|Sau khi, sau này (đặt sau cụm động từ hoặc mốc thời gian).|下课【以后】,我们去吃饭。|Sau khi tan học, chúng mình đi ăn.
+#帮 · 帮忙
+帮|bāng|Động từ mang tân ngữ trực tiếp (帮 + O).|你能【帮】我吗?|Bạn giúp mình được không?
+帮忙|bāngmáng|Động từ ly hợp, không mang tân ngữ trực tiếp; muốn thêm người thì dùng 帮 + người + 的忙.|谢谢你【帮忙】!|Cảm ơn bạn đã giúp đỡ!
+#找 · 找到 · 发现
+找|zhǎo|Hành động tìm kiếm (chưa biết có thấy hay không).|我在【找】我的手机。|Mình đang tìm điện thoại.
+找到|zhǎodào|Kết quả đã tìm thấy rồi.|我【找到】了!|Mình tìm thấy rồi!
+发现|fāxiàn|Phát hiện (tình cờ thấy điều mới, bí mật, vấn đề chưa biết trước).|我【发现】了一个好地方。|Mình phát hiện ra một chỗ rất hay.
+找到|zhǎodào|Tìm thấy (kết quả của hành động có chủ đích đi tìm).|我终于【找到】钥匙了。|Cuối cùng mình cũng tìm thấy chìa khóa rồi.
+#懂 · 明白 · 清楚
+懂|dǒng|Hiểu (thường dùng cho ngôn ngữ, bài học, kiến thức).|他一点儿汉语都不【懂】。|Anh ấy chẳng hiểu chút tiếng Hán nào.
+明白|míngbai|Hiểu rõ (ý nghĩa, lời giải thích, sự việc), khẩu ngữ rất tự nhiên.|老师解释了半天,我才【明白】他的意思。|Thầy giải thích nửa ngày, em mới hiểu ý thầy.
+清楚|qīngchu|Rõ ràng (hình ảnh, âm thanh, chữ viết hoặc thông tin).|你说得很【清楚】。|Bạn nói rất rõ ràng.
+#告诉 · 说话
+告诉|gàosu|Nói cho biết, báo cho biết; cần tân ngữ chỉ người: 告诉 + ai + việc gì.|请【告诉】我你的电话。|Hãy cho mình biết số điện thoại của bạn.
+说话|shuōhuà|Nói chuyện, động từ ly hợp, không mang tân ngữ trực tiếp.|别【说话】!|Đừng nói chuyện nữa!
+#旅游 · 旅行
+旅游|lǚyóu|Du lịch (thiên về vui chơi, tham quan, nghỉ dưỡng).|我想去北京【旅游】。|Mình muốn đi du lịch Bắc Kinh.
+旅行|lǚxíng|Du hành, đi xa (có thể gồm công tác, trải nghiệm dài ngày).|他喜欢一个人【旅行】。|Anh ấy thích đi du hành một mình.
+#觉得 · 认为 · 以为
+觉得|juéde|Cảm thấy, thấy rằng (nêu cảm nhận, đánh giá).|我【觉得】这件衣服很好看。|Mình thấy cái áo này rất đẹp.
+以为|yǐwéi|Tưởng rằng (thực tế thường khác với suy nghĩ, bị nhầm).|我【以为】你今天不来。|Mình tưởng hôm nay bạn không đến.
+认为|rènwéi|Cho rằng, nhận định (quan điểm, ý kiến cá nhân mang tính khách quan).|我【认为】这个办法很好。|Mình cho rằng cách này rất hay.
+#应该 · 必须 · 得 · 一定
+应该|yīnggāi|Nên (lời khuyên, điều hợp lý nên làm).|你【应该】多喝水。|Bạn nên uống nhiều nước hơn.
+一定|yídìng|Nhất định, chắc chắn (thể hiện quyết tâm hoặc suy đoán).|明天我【一定】来。|Ngày mai mình nhất định sẽ đến.
+必须|bìxū|Bắt buộc, phải (nhấn mạnh quy định, nghĩa vụ, yêu cầu).|你【必须】遵守规定。|Bạn bắt buộc phải tuân thủ quy định.
+应该|yīnggāi|Nên (lời khuyên, bổn phận đạo đức, điều hợp lý).|你【应该】早点睡。|Bạn nên ngủ sớm một chút.
+得|děi|Phải (khẩu ngữ cao, bắt buộc do hoàn cảnh hoặc thời gian).|太晚了,我【得】走了。|Muộn rồi, mình phải đi đây.
+#最 · 很 · 非常
+最|zuì|Nhất (so sánh cao nhất trong một nhóm).|我们班里他跑得【最】快。|Trong lớp mình, anh ấy chạy nhanh nhất.
+很|hěn|Rất, mức độ trung tính, dùng trước tính từ (很大, 很忙); yếu hơn 非常.|这个房间【很】大。|Căn phòng này rất rộng.
+非常|fēicháng|Chỉ mức độ cực cao (vô cùng, cực kỳ), không mang nghĩa 'khác biệt'.|今天【非常】冷。|Hôm nay vô cùng lạnh.
+#离 · 从
+离|lí|Chỉ khoảng cách giữa hai địa điểm (A 离 B + xa/gần).|我家【离】学校很近。|Nhà mình rất gần trường.
+从|cóng|Chỉ điểm xuất phát về thời gian hoặc không gian (从 A 到 B).|【从】八点到十点。|Từ tám giờ đến mười giờ.
+#往 · 向 · 给
+往|wǎng|Hướng về phía, chỉ phương hướng di chuyển: 往左走, 往前.|【往】前走。|Đi thẳng về phía trước.
+向|xiàng|Hướng về phía; vừa chỉ hướng, vừa dùng cho hành động hướng đến người: 向老师问好.|我【向】老师问好。|Mình chào hỏi thầy giáo.
+给|gěi|Cho, gửi cho (đối tượng tiếp nhận hành động).|我【给】妈妈打电话。|Mình gọi điện cho mẹ.
+#问 · 问题
+问|wèn|Động từ: hỏi.|我想【问】你一个问题。|Mình muốn hỏi bạn một câu hỏi.
+问题|wèntí|Danh từ: câu hỏi, vấn đề.|我想问你一个【问题】。|Mình muốn hỏi bạn một câu hỏi.
+#慢 · 晚
+慢|màn|Chậm (chỉ tốc độ).|你走得太【慢】了。|Bạn đi chậm quá.
+晚|wǎn|Muộn, trễ (chỉ thời gian).|今天他来得太【晚】了。|Hôm nay anh ấy đến muộn quá.
+#愿意 · 希望
+愿意|yuànyì|Bằng lòng, sẵn sàng (thể hiện ý chí tự nguyện của bản thân).|我【愿意】帮助你。|Mình sẵn lòng giúp bạn.
+希望|xīwàng|Hy vọng, mong điều tốt đẹp xảy ra với mình hoặc người khác.|我【希望】你考试顺利。|Mình hy vọng bạn thi thuận lợi.
+#决定 · 选择
+决定|juédìng|Quyết định (chốt phương án cuối cùng sau khi suy nghĩ).|我【决定】去中国留学。|Mình quyết định đi Trung Quốc du học.
+选择|xuǎnzé|Lựa chọn (chọn một trong nhiều phương án có sẵn).|你【选择】哪一个?|Bạn chọn cái nào?
+#同意 · 答应
+同意|tóngyì|Đồng ý (tán thành một ý kiến, quan điểm, kế hoạch).|我【同意】你的意见。|Mình đồng ý với ý kiến của bạn.
+答应|dāying|Hứa, nhận lời (làm một việc gì đó cho người khác).|他【答应】明天帮我。|Anh ấy hứa ngày mai sẽ giúp mình.
+#参加 · 加入
+参加|cānjiā|Tham gia (hoạt động, cuộc thi, tiệc, lớp học, kỳ thi).|我想【参加】这个比赛。|Mình muốn tham gia cuộc thi này.
+加入|jiārù|Gia nhập (trở thành thành viên của tổ chức, nhóm, câu lạc bộ, công ty).|他【加入】了足球队。|Anh ấy gia nhập đội bóng đá.
+#借 · 还
+借|jiè|Mượn (向/跟…借) hoặc cho mượn (借给…).|我跟她【借】了一本书。|Mình mượn cô ấy một quyển sách.
+还|huán|Trả lại đồ đã mượn.|下周我【还】给你。|Tuần sau mình trả lại bạn.
+#方便 · 合适 · 适合
+方便|fāngbiàn|Tiện lợi (giao thông, thời gian, thao tác, sinh hoạt).|这里交通很【方便】。|Giao thông ở đây rất tiện.
+合适|héshì|Phù hợp, vừa vặn (kích cỡ, điều kiện, con người, giá cả).|这件衣服很【合适】。|Cái áo này rất vừa.
+适合|shìhé|Động từ, thường mang tân ngữ phía sau (适合 + O).|这个颜色【适合】你。|Màu này hợp với bạn.
+合适|héshì|Tính từ, làm vị ngữ hoặc định ngữ, không mang tân ngữ.|这个颜色很【合适】。|Màu này rất hợp.
+#担心 · 害怕 · 恐怕 · 紧张
+担心|dānxīn|Lo lắng (việc chưa xảy ra, sắc thái quan tâm, bất an).|妈妈很【担心】你的身体。|Mẹ rất lo cho sức khỏe của con.
+害怕|hàipà|Sợ hãi (khiếp sợ trực tiếp trước nguy hiểm, vật đáng sợ).|她很【害怕】蛇。|Cô ấy rất sợ rắn.
+恐怕|kǒngpà|Phó từ: e rằng, sợ là (dự đoán điều không hay hoặc từ chối khéo).|今天【恐怕】要下雨。|Hôm nay e là trời sắp mưa.
+害怕|hàipà|Động từ hoặc tính từ: sợ hãi (cảm xúc lo sợ thực sự).|她很【害怕】黑。|Cô ấy rất sợ bóng tối.
+紧张|jǐnzhāng|Căng thẳng, hồi hộp (thi cử, phỏng vấn, phát biểu).|面试前我很【紧张】,手一直在出汗。|Trước buổi phỏng vấn tôi rất hồi hộp, tay cứ đổ mồ hôi.
+#简单 · 容易
+简单|jiǎndān|Đơn giản (cấu tạo ít phức tạp, không cầu kỳ; trái nghĩa 复杂).|这道题很【简单】。|Câu này rất đơn giản.
+容易|róngyì|Dễ dàng (không tốn nhiều sức để làm; trái nghĩa 难).|学汉语不【容易】。|Học tiếng Trung không dễ đâu.
+#特别 · 专门
+特别|tèbié|Vừa chỉ mức độ 'rất', vừa chỉ 'đặc biệt, khác lạ' (làm định ngữ được).|他是一个【特别】的人。|Anh ấy là một người đặc biệt.
+专门|zhuānmén|Chuyên biệt, riêng cho một mục đích hoặc đối tượng nhất định.|这是【专门】为你准备的。|Đây là cái chuẩn bị riêng cho bạn.
+特别|tèbié|Đặc biệt, khác lạ; hoặc phó từ chỉ mức độ 'rất'.|这个味道很【特别】。|Hương vị này rất đặc biệt.
+#认真 · 仔细
+认真|rènzhēn|Nghiêm túc, chăm chú (nhấn mạnh thái độ làm việc, học tập).|他学习很【认真】。|Cậu ấy học rất nghiêm túc.
+仔细|zǐxì|Kỹ lưỡng, cẩn thận (nhấn mạnh mức độ chi tiết, tránh sai sót).|请【仔细】检查试卷。|Hãy kiểm tra bài thi thật kỹ.
+#安静 · 干净 · 冷静
+安静|ānjìng|Yên tĩnh (không có tiếng ồn).|晚上小区里很【安静】。|Buổi tối trong khu dân cư rất yên tĩnh.
+干净|gānjìng|Sạch sẽ (không bẩn); chữ Hán gần giống dễ nhìn nhầm.|房间打扫得很【干净】。|Phòng dọn rất sạch sẽ.
+冷静|lěngjìng|Bình tĩnh (giữ được tâm lý, lý trí, không nóng vội).|请你【冷静】一下。|Bạn hãy bình tĩnh lại đi.
+安静|ānjìng|Yên tĩnh (chỉ môi trường, không gian không có tiếng ồn).|这个房间很【安静】,适合看书。|Căn phòng này rất yên tĩnh, hợp để đọc sách.
+#终于 · 最后
+终于|zhōngyú|Cuối cùng thì cũng (kết quả sau thời gian chờ đợi, nỗ lực).|他【终于】成功了。|Cuối cùng anh ấy cũng thành công.
+最后|zuìhòu|Cuối cùng (chỉ thứ tự trong chuỗi sự việc, không nhấn mạnh cảm xúc).|【最后】,我们回家了。|Cuối cùng, chúng mình về nhà.
+#而且 · 并(且) · 况且 · 何况
+而且|érqiě|Hơn nữa, vả lại (cả văn nói và viết, thường đi với 不但).|他不但聪明,【而且】努力。|Cậu ấy không những thông minh mà còn chăm chỉ.
+并(且)|bìng(qiě)|Và, đồng thời (thiên về văn viết, nối hai động từ hoặc tính từ gần nghĩa).|请仔细阅读【并】回答问题。|Hãy đọc kỹ và trả lời câu hỏi.
+何况|hékuàng|Huống hồ, huống chi (so sánh tăng tiến), thường dùng trong câu phản vấn.|大人都做不到,【何况】孩子呢?|Người lớn còn không làm được, huống chi trẻ con?
+况且|kuàngqiě|Vả lại, hơn nữa (bổ sung thêm lý do) trong câu trần thuật.|路很远,【况且】又在下雨。|Đường rất xa, vả lại trời đang mưa.
+#几乎 · 差不多 · 简直
+几乎|jīhū|Hầu như, suýt chút nữa (văn viết, đứng trước động từ hoặc số lượng).|我【几乎】忘了这件事。|Mình suýt quên chuyện này.
+差不多|chàbuduō|Gần như, xấp xỉ (khẩu ngữ, có thể đứng một mình làm vị ngữ).|我们俩身高【差不多】。|Chiều cao hai đứa mình xấp xỉ nhau.
+简直|jiǎnzhí|Quả thực là, cứ như là (nhấn mạnh cảm xúc mạnh, hơi phóng đại).|这里【简直】像天堂一样。|Nơi này quả thực giống như thiên đường.
+几乎|jīhū|Hầu như, suýt chút nữa (mức độ gần đạt 100%, khách quan).|他【几乎】每天都来这儿。|Anh ấy hầu như ngày nào cũng đến đây.
+#其实 · 事实上 · 确实 · 实在
+其实|qíshí|Thật ra (khẩu ngữ, thường dùng để đính chính hiểu lầm).|【其实】他并不坏。|Thật ra anh ấy không xấu đâu.
+事实上|shìshíshàng|Trên thực tế (văn viết, đưa ra chứng cứ, sự thật khách quan).|【事实上】,结果并非如此。|Trên thực tế, kết quả không phải vậy.
+确实|quèshí|Quả thực, đúng là (xác nhận sự thật khách quan).|这个消息【确实】是真的。|Tin này quả thực là thật.
+实在|shízài|Thật sự (mức độ cao), hoặc tính từ thật thà, chân chất.|他是一个很【实在】的人。|Anh ấy là người rất thật thà.
+#总是 · 一直
+总是|zǒngshì|Luôn luôn (lặp đi lặp lại thành thói quen, đôi khi hàm ý phàn nàn nhẹ).|他【总是】迟到。|Cậu ấy lúc nào cũng đến muộn.
+一直|yìzhí|Suốt, liên tục (kéo dài không ngắt quãng trong một khoảng thời gian).|今天【一直】在下雨。|Hôm nay trời mưa suốt.
+#如果 · 要是
+如果|rúguǒ|Nếu như (trung tính, dùng cả văn nói lẫn văn viết).|【如果】明天晴天,我们就去。|Nếu mai nắng thì tụi mình đi.
+要是|yàoshi|Nếu như (thiên về khẩu ngữ, thân mật hơn; hay đi với …的话).|【要是】你没时间的话,就算了。|Nếu bạn không có thời gian thì thôi.
+#突然 · 忽然
+突然|tūrán|Bất ngờ; vừa là tính từ (làm vị ngữ, định ngữ) vừa là phó từ.|这件事太【突然】了。|Chuyện này quá đột ngột.
+忽然|hūrán|Bỗng nhiên; chỉ là phó từ đứng trước động từ, không dùng với 很.|他【忽然】想起来了。|Anh ấy bỗng nhiên nhớ ra.
+#改变 · 变化 · 改善 · 改进 · 改正
+改变|gǎibiàn|Ngoại động từ: chủ động làm thay đổi đối tượng nào đó (改变 + O).|这件事【改变】了我。|Chuyện này đã thay đổi tôi.
+变化|biànhuà|Danh từ hoặc nội động từ: sự biến đổi tự thân, không mang tân ngữ trực tiếp.|这座城市【变化】很大。|Thành phố này thay đổi rất lớn.
+改善|gǎishàn|Cải thiện (làm cho đời sống, điều kiện, quan hệ, môi trường tốt hơn).|他们努力【改善】生活条件。|Họ nỗ lực cải thiện điều kiện sống.
+改进|gǎijìn|Cải tiến (làm cho công việc, kỹ thuật, phương pháp, sản phẩm tiến bộ hơn).|我们要【改进】工作方法。|Chúng ta phải cải tiến phương pháp làm việc.
+改正|gǎizhèng|Sửa lỗi, sửa sai (lỗi, khuyết điểm).|请把作业里的错误【改正】过来。|Hãy sửa lại những chỗ sai trong bài tập.
+#表示 · 表达
+表示|biǎoshì|Bày tỏ, biểu thị (thái độ, ý kiến, lời cảm ơn); hoặc dùng cho ký hiệu, tín hiệu.|他【表示】同意。|Anh ấy bày tỏ sự đồng ý.
+表达|biǎodá|Diễn đạt (cảm xúc, suy nghĩ qua ngôn ngữ, chữ viết, nghệ thuật).|他的语言【表达】能力很强。|Khả năng diễn đạt ngôn ngữ của anh ấy rất tốt.
+#增加 · 增长 · 增强
+增加|zēngjiā|Tăng thêm về số lượng cụ thể, có thể dùng như ngoại động từ.|公司【增加】了两名员工。|Công ty tăng thêm hai nhân viên.
+增长|zēngzhǎng|Tăng trưởng, lớn lên (kinh tế, kiến thức, kinh nghiệm), thường dùng tỷ lệ %.|经济【增长】了5%。|Kinh tế tăng trưởng 5%.
+增强|zēngqiáng|Tăng cường sức mạnh (thể chất, lòng tin, sức đề kháng).|每天锻炼可以【增强】体质。|Tập luyện mỗi ngày có thể tăng cường thể chất.
+#超过 · 越过
+超过|chāoguò|Vượt qua (con số, tốc độ, mức độ, người khác).|人数【超过】了一百。|Số người vượt quá một trăm.
+越过|yuèguò|Vượt qua (không gian vật lý như núi, sông, rào cản).|我们【越过】了这座山。|Chúng tôi vượt qua ngọn núi này.
+#估计 · 猜
+估计|gūjì|Ước tính, phỏng đoán (dựa trên căn cứ, số liệu logic).|我【估计】他不会来了。|Mình ước chừng anh ấy sẽ không đến đâu.
+猜|cāi|Đoán (không có căn cứ rõ ràng, mang tính cảm tính, trò chơi).|你【猜】我几岁?|Bạn đoán xem mình mấy tuổi?
+#建议 · 意见
+建议|jiànyì|Lời đề nghị, góp ý (vừa động từ vừa danh từ, sắc thái xây dựng).|我【建议】你早点出发。|Mình khuyên bạn xuất phát sớm chút.
+意见|yìjiàn|Ý kiến, quan điểm (chỉ là danh từ; có thể mang nghĩa không hài lòng).|他对这件事很有【意见】。|Anh ấy rất không hài lòng về chuyện này.
+#接受 · 收到
+接受|jiēshòu|Chấp nhận, tiếp nhận (ý kiến, lời mời, thử thách, sự thật).|他【接受】了我的建议。|Anh ấy chấp nhận góp ý của mình.
+收到|shōudào|Nhận được (vật cụ thể như thư, quà, tin nhắn, tiền).|我【收到】了你的信。|Mình nhận được thư của bạn rồi.
+#减少 · 降低
+减少|jiǎnshǎo|Giảm bớt (về số lượng; trái nghĩa 增加).|【减少】塑料袋的使用。|Giảm việc sử dụng túi ni-lông.
+降低|jiàngdī|Hạ thấp, giảm xuống (mức độ, giá cả, nhiệt độ, tiêu chuẩn).|公司想【降低】成本。|Công ty muốn hạ thấp chi phí.
+#鼓励 · 表扬 · 激励
+鼓励|gǔlì|Khuyến khích, động viên (hướng tới việc sắp làm, giúp tự tin hơn).|老师【鼓励】他再试一次。|Cô giáo động viên cậu ấy thử lại lần nữa.
+表扬|biǎoyáng|Khen ngợi, biểu dương (việc tốt đã làm xong).|老师【表扬】了他。|Cô giáo đã khen ngợi cậu ấy.
+鼓励|gǔlì|Khuyến khích, động viên (lời nói, hành động giúp người khác tự tin).|老师经常【鼓励】我们。|Cô giáo thường động viên chúng mình.
+激励|jīlì|Khích lệ, thúc đẩy (mạnh hơn, thường gắn với mục tiêu, cơ chế thưởng phạt).|这件事【激励】了他前进。|Chuyện này thúc đẩy anh ấy tiến lên.
+#本来 · 原来
+本来|běnlái|Vốn dĩ, ban đầu (nghĩa 'lẽ ra' hoặc sự việc vốn thế).|我【本来】想去,但下雨了。|Mình vốn định đi nhưng trời mưa.
+原来|yuánlái|Ban đầu; còn có nghĩa 'hóa ra là…' (nhận ra sự thật mới).|【原来】是你!|Hóa ra là bạn!
+#仍然 · 依然
+仍然|réngrán|Vẫn (dùng phổ biến cả văn nói và văn viết).|虽然累了,但他【仍然】坚持工作。|Tuy mệt nhưng anh ấy vẫn kiên trì làm việc.
+依然|yīrán|Vẫn cứ, y nguyên như cũ (sắc thái văn viết, giàu cảm xúc hơn).|多年过去,他【依然】年轻。|Nhiều năm trôi qua, anh ấy vẫn trẻ trung.
+#尽管 · 不管 · 即使 · 虽然 · 固然
+尽管|jǐnguǎn|Mặc dù (sự thật đã xảy ra, đi với 但是/还是).|【尽管】下雨,他还是来了。|Mặc dù trời mưa, anh ấy vẫn đến.
+不管|bùguǎn|Bất kể, dù cho (điều kiện giả định, lựa chọn, đi với 都/也).|【不管】下不下雨,我都去。|Dù mưa hay không mưa, tôi đều đi.
+即使|jíshǐ|Cho dù (tình huống giả định, chưa chắc xảy ra; thường đi với 也).|【即使】明天下雨,我也去。|Cho dù ngày mai mưa, tôi cũng đi.
+虽然|suīrán|Mặc dù (tình huống có thật, đã xảy ra; thường đi với 但是).|【虽然】今天下雨,但他还是来了。|Mặc dù hôm nay mưa, anh ấy vẫn đến.
+固然|gùrán|Cố nhiên là (thừa nhận một mặt rồi mới chuyển ý, văn viết).|赚钱【固然】重要,但健康更重要。|Kiếm tiền cố nhiên quan trọng, nhưng sức khỏe quan trọng hơn.
+#顺便 · 顺利
+顺便|shùnbiàn|Phó từ: tiện thể, nhân tiện (làm thêm việc khác khi đang làm việc chính).|你去超市,【顺便】帮我买瓶水。|Bạn đi siêu thị tiện thể mua giúp mình chai nước.
+顺利|shùnlì|Tính từ: thuận lợi, suôn sẻ (công việc, chuyến đi, kế hoạch).|祝你一路【顺利】!|Chúc bạn thượng lộ bình an!
+#经历 · 经验
+经历|jīnglì|Trải nghiệm (việc đã trải qua; vừa là danh từ vừa là động từ).|这是一次难忘的【经历】。|Đây là một trải nghiệm khó quên.
+经验|jīngyàn|Kinh nghiệm (kiến thức, kỹ năng tích lũy được; chỉ là danh từ).|他很有工作【经验】。|Anh ấy rất có kinh nghiệm làm việc.
+#严格 · 严厉 · 严峻 · 严重
+严格|yángé|Nghiêm ngặt (nhấn mạnh tiêu chuẩn, quy định, yêu cầu cao).|公司制度很【严格】。|Chế độ công ty rất nghiêm ngặt.
+严厉|yánlì|Nghiêm khắc, gay gắt (nhấn mạnh thái độ, lời nói, hình phạt).|老师【严厉】地批评了他。|Thầy giáo phê bình cậu ấy gay gắt.
+严峻|yánjùn|Gay gắt, nghiêm ngặt (tình hình, thử thách, cục diện, hiện thực), văn viết.|公司正面临【严峻】的考验。|Công ty đang đối mặt thử thách gay gắt.
+严重|yánzhòng|Nghiêm trọng (hậu quả, bệnh tình, vấn đề, sai lầm, ô nhiễm).|这个问题非常【严重】。|Vấn đề này rất nghiêm trọng.
+#区别 · 差别
+区别|qūbié|Điểm khác nhau (vừa danh từ vừa động từ 'phân biệt').|这两个词有什么【区别】?|Hai từ này có điểm gì khác nhau?
+差别|chābié|Sự chênh lệch, khác biệt (mức độ hơn kém, chỉ là danh từ).|价格【差别】很大。|Giá cả chênh lệch rất lớn.
+#优点 · 好处
+优点|yōudiǎn|Ưu điểm (mặt tốt về tính cách, phẩm chất, năng lực của người hoặc vật).|他的【优点】是很细心。|Ưu điểm của anh ấy là rất cẩn thận.
+好处|hǎochu|Lợi ích (điều có lợi mang lại từ một hành động hoặc sự việc).|运动对身体有很多【好处】。|Vận động có nhiều lợi ích cho sức khỏe.
+#丰富 · 精彩 · 丰盛
+丰富|fēngfù|Phong phú, dồi dào (kinh nghiệm, kiến thức, tài nguyên, cuộc sống).|他的知识非常【丰富】。|Kiến thức của anh ấy vô cùng phong phú.
+精彩|jīngcǎi|Đặc sắc, hấp dẫn (biểu diễn, trận đấu, bộ phim, bài phát biểu).|这场比赛非常【精彩】。|Trận đấu này vô cùng hấp dẫn.
+丰富|fēngfù|Phong phú (kiến thức, kinh nghiệm, tài nguyên, nội dung).|他的经验很【丰富】。|Kinh nghiệm của anh ấy rất phong phú.
+丰盛|fēngshèng|Thịnh soạn (thường chỉ đồ ăn, bữa tiệc).|一桌【丰盛】的晚餐。|Một bàn tiệc tối thịnh soạn.
+#实施 · 实行
+实施|shíshī|Áp dụng, triển khai (kế hoạch, dự án, phương án, biện pháp cụ thể).|公司决定【实施】新计划。|Công ty quyết định triển khai kế hoạch mới.
+实行|shíxíng|Thực hành, thi hành (chính sách, chế độ, nguyên tắc vĩ mô, lâu dài).|国家决定【实行】新政策。|Nhà nước quyết định thực hiện chính sách mới.
+#反映 · 反应
+反映|fǎnyìng|Phản ánh (báo cáo tình hình, ý kiến lên cấp trên; phản chiếu hiện tượng).|他向领导【反映】了问题。|Anh ấy phản ánh vấn đề với lãnh đạo.
+反应|fǎnyìng|Phản ứng (sự đáp lại của cơ thể, tâm lý hoặc hóa học).|他对这个消息没有【反应】。|Anh ấy không có phản ứng gì với tin này.
+#保护 · 维护 · 保持 · 维持 · 保存
+维持|wéichí|Duy trì (giữ không bị sụp đổ, gián đoạn: trật tự, cuộc sống, quan hệ).|警察在现场【维持】秩序。|Cảnh sát duy trì trật tự tại hiện trường.
+保持|bǎochí|Giữ gìn (giữ vững trạng thái tốt, ổn định: im lặng, sức khỏe, tốc độ).|请【保持】安静。|Xin hãy giữ yên lặng.
+保护|bǎohù|Bảo vệ (người, động vật, môi trường, sức khỏe khỏi bị tổn hại).|我们要【保护】环境。|Chúng ta phải bảo vệ môi trường.
+维护|wéihù|Bảo vệ, gìn giữ (quyền lợi, trật tự, hòa bình, uy tín, thiết bị).|法律【维护】合法权益。|Pháp luật bảo vệ quyền lợi hợp pháp.
+保存|bǎocún|Cất giữ, lưu trữ (tập tin, ảnh, tài liệu, thực phẩm).|这个文件请【保存】在桌面上。|Hãy lưu tập tin này trên màn hình nền.
+#承担 · 承受
+承担|chéngdān|Gánh vác, chịu trách nhiệm (nhiệm vụ, chi phí, hậu quả, rủi ro).|他愿意【承担】责任。|Anh ấy sẵn sàng chịu trách nhiệm.
+承受|chéngshòu|Chịu đựng (áp lực, nỗi đau, đả kích, sức nặng vật lý).|他无法【承受】这么大的压力。|Anh ấy không chịu nổi áp lực lớn thế này.
+#产生 · 发生
+产生|chǎnshēng|Nảy sinh, sinh ra (cảm xúc, ý tưởng, hiệu quả, tác động; tân ngữ trừu tượng).|他对汉语【产生】了兴趣。|Anh ấy nảy sinh hứng thú với tiếng Hán.
+发生|fāshēng|Xảy ra (sự kiện, tai nạn, biến cố, thay đổi bất ngờ).|这里【发生】了交通事故。|Ở đây đã xảy ra tai nạn giao thông.
+#采取 · 采用
+采取|cǎiqǔ|Áp dụng, thi hành (biện pháp, hành động, thái độ).|政府【采取】了有效措施。|Chính phủ đã áp dụng biện pháp hữu hiệu.
+采用|cǎiyòng|Áp dụng, sử dụng (phương pháp, kỹ thuật, công nghệ, ý kiến).|这家工厂【采用】了新技术。|Nhà máy này dùng công nghệ mới.
+#克服 · 战胜 · 排除
+克服|kèfú|Khắc phục (vượt qua khó khăn, khuyết điểm, trở ngại, thói quen xấu).|我们要【克服】困难。|Chúng ta phải khắc phục khó khăn.
+战胜|zhànshèng|Chiến thắng (đánh bại kẻ thù, bệnh tật, nỗi sợ, chính mình).|他终于【战胜】了自己。|Cuối cùng anh ấy đã chiến thắng chính mình.
+排除|páichú|Loại trừ, khắc phục (khó khăn, trở ngại, khả năng, nghi ngờ, sự cố).|工人们很快【排除】了故障。|Công nhân nhanh chóng khắc phục sự cố.
+#体现 · 表现
+体现|tǐxiàn|Thể hiện (giá trị trừu tượng như tinh thần, văn hóa, đặc điểm qua vật cụ thể).|这【体现】了团队精神。|Điều này thể hiện tinh thần đồng đội.
+表现|biǎoxiàn|Biểu hiện (năng lực, thái độ, hành vi của con người ra bên ngoài).|他在工作中【表现】出色。|Anh ấy thể hiện xuất sắc trong công việc.
+#欣赏 · 观赏
+欣赏|xīnshǎng|Thưởng thức, đánh giá cao (âm nhạc, nghệ thuật, phẩm chất, tài năng).|我很【欣赏】他的才华。|Mình rất đánh giá cao tài năng của anh ấy.
+观赏|guānshǎng|Ngắm nhìn (phong cảnh, hoa, chim, vật cảnh) bằng thị giác.|去公园【观赏】樱花。|Đến công viên ngắm hoa anh đào.
+#避免 · 防止 · 遏制 · 制止
+避免|bìmiǎn|Tránh (tự mình né tránh, không để sự việc xấu xảy ra với mình).|请仔细检查,【避免】出错。|Hãy kiểm tra kỹ để tránh mắc lỗi.
+防止|fángzhǐ|Phòng ngừa, ngăn chặn (áp dụng biện pháp để ngăn chặn trước).|我们要【防止】火灾。|Chúng ta phải phòng chống hỏa hoạn.
+遏制|èzhì|Kiềm chế, ngăn chặn sự lan rộng (xu hướng xấu, lạm phát, dịch bệnh, cảm xúc).|政府采取措施【遏制】通货膨胀。|Chính phủ áp dụng biện pháp kiềm chế lạm phát.
+制止|zhìzhǐ|Chặn đứng hành động đang xảy ra (ẩu đả, hành vi vi phạm).|保安及时【制止】了暴力行为。|Bảo vệ kịp thời chặn đứng hành vi bạo lực.
+#明显 · 显著 · 卓著
+明显|míngxiǎn|Rõ ràng (dễ nhận ra bằng mắt thường, cảm nhận, dùng rộng rãi).|他的进步很【明显】。|Tiến bộ của anh ấy rất rõ ràng.
+显著|xiǎnzhù|Nổi bật, rõ rệt (mức độ cao, thường dùng trong báo cáo, thành tựu, hiệu quả).|公司取得了【显著】的成就。|Công ty đạt được thành tựu nổi bật.
+卓著|zhuōzhù|Xuất sắc, kiệt xuất (công lao, thành tích, uy tín), sắc thái cao hơn 显著.|他为国家立下了【卓著】的功绩。|Ông ấy lập công lao kiệt xuất cho đất nước.
+显著|xiǎnzhù|Nổi bật, rõ rệt (hiệu quả, thành tựu, thay đổi, tiến bộ).|这种药的疗效很【显著】。|Hiệu quả của loại thuốc này rất rõ rệt.
+#偶然 · 偶尔
+偶然|ǒurán|Ngẫu nhiên, tình cờ (tính chất bất ngờ, không dự tính; trái nghĩa 必然).|这是一次【偶然】的机会。|Đây là một cơ hội tình cờ.
+偶尔|ǒu'ěr|Thỉnh thoảng (chỉ tần suất rất ít; trái nghĩa 经常).|我【偶尔】去爬山。|Mình thỉnh thoảng đi leo núi.
+#坚决 · 坚定
+坚决|jiānjué|Kiên quyết (thái độ, hành động, biện pháp phản đối hoặc thực hiện).|我【坚决】反对。|Tôi kiên quyết phản đối.
+坚定|jiāndìng|Kiên định (lập trường, niềm tin, ý chí, ánh mắt).|他有【坚定】的信念。|Anh ấy có niềm tin kiên định.
+#巨大 · 庞大
+巨大|jùdà|To lớn (cả vật thể lẫn trừu tượng như công lao, ảnh hưởng, tiến bộ).|他取得了【巨大】的成功。|Anh ấy đạt được thành công to lớn.
+庞大|pángdà|Đồ sộ, khổng lồ (nhấn mạnh quy mô, số lượng, tổ chức lớn).|这是一个【庞大】的机构。|Đây là một tổ chức đồ sộ.
+#详细 · 细致
+详细|xiángxì|Chi tiết, tường tận (lời kể, báo cáo, giải thích, kế hoạch).|请【详细】说明情况。|Hãy giải thích chi tiết tình hình.
+细致|xìzhì|Tỉ mỉ, chu đáo (thái độ làm việc, quan sát, phong cách).|她做工作非常【细致】。|Cô ấy làm việc rất tỉ mỉ.
+#毕竟 · 究竟
+毕竟|bìjìng|Xét cho cùng, suy cho cùng (nhấn mạnh lý do, sự thật không thể phủ nhận).|他【毕竟】还是个孩子。|Suy cho cùng cậu ấy vẫn chỉ là một đứa trẻ.
+究竟|jiūjìng|Rốt cuộc (dùng trong câu hỏi để truy tìm sự thật, kết quả cuối cùng).|你【究竟】想去不去?|Rốt cuộc bạn có muốn đi không?
+#逐渐 · 逐步
+逐渐|zhújiàn|Dần dần (biến đổi tự nhiên, liên tục qua thời gian).|天气【逐渐】变冷了。|Thời tiết dần dần lạnh hơn.
+逐步|zhúbù|Từng bước (thực hiện có kế hoạch, trình tự rõ ràng do con người tác động).|我们【逐步】实现目标。|Chúng ta từng bước thực hiện mục tiêu.
+#居然 · 竟然
+居然|jūrán|Không ngờ lại… (ngạc nhiên về điều khó tin, dùng cả nói và viết).|他【居然】赢了比赛。|Không ngờ anh ấy lại thắng cuộc thi.
+竟然|jìngrán|Vậy mà lại… (ngạc nhiên kèm sắc thái thất vọng, trách móc mạnh hơn một chút).|你【竟然】忘了我的生日!|Bạn vậy mà lại quên sinh nhật mình!
+#似乎 · 仿佛
+似乎|sìhū|Dường như, có vẻ (suy đoán khách quan, dùng rộng rãi).|他【似乎】不太高兴。|Anh ấy có vẻ không vui lắm.
+仿佛|fǎngfú|Tựa như, như thể (văn viết, giàu tính ví von, hình ảnh).|时间【仿佛】停止了。|Thời gian tựa như ngừng trôi.
+#因而 · 从而
+因而|yīn'ér|Vì vậy, do đó (nhấn mạnh quan hệ nhân quả).|交通堵塞,【因而】迟到。|Tắc đường nên đến muộn.
+从而|cóng'ér|Từ đó, nhờ đó (nhấn mạnh hệ quả, bước tiếp theo đạt được sau hành động trước).|改进了技术,【从而】提高了效率。|Cải tiến kỹ thuật, từ đó nâng cao hiệu suất.
+#制定 · 制订
+制定|zhìdìng|Ban hành, thiết lập (pháp luật, chính sách, quy định, tiêu chuẩn), chính thức, dứt khoát.|国家正在【制定】新的法律。|Nhà nước đang ban hành luật mới.
+制订|zhìdìng|Soạn thảo, lập ra (kế hoạch, phương án, đề cương), có thể còn chỉnh sửa.|我给自己【制订】了一个学习计划。|Mình lập cho mình một kế hoạch học tập.
+#推辞 · 拒绝
+推辞|tuīcí|Từ chối khéo, khiêm tốn (lời mời, quà tặng, chức vụ, thù lao).|他多次【推辞】了这个职位。|Anh ấy nhiều lần từ chối khéo chức vụ này.
+拒绝|jùjué|Từ chối dứt khoát, trực tiếp (yêu cầu, đề nghị, hợp tác, lời mời).|他【拒绝】了我的请求。|Anh ấy đã từ chối yêu cầu của mình.
+#赋予 · 给予
+赋予|fùyǔ|Trao cho, giao phó (trọng trách, sứ mệnh, quyền lực, ý nghĩa), trang trọng.|宪法【赋予】公民许多权利。|Hiến pháp trao cho công dân nhiều quyền.
+给予|jǐyǔ|Trao cho, dành cho (sự giúp đỡ, quan tâm, đánh giá, hình phạt).|大家对他【给予】了大力支持。|Mọi người dành cho anh ấy sự ủng hộ lớn.
+#蕴含 · 包含
+蕴含|yùnhán|Hàm chứa, ẩn chứa (triết lý, ý nghĩa sâu xa, tình cảm, tiềm năng), văn viết.|这首诗【蕴含】着深刻的哲理。|Bài thơ này ẩn chứa triết lý sâu sắc.
+包含|bāohán|Bao gồm, chứa đựng (thành phần, nội dung, ý nghĩa) nói chung.|这个价格【包含】早餐。|Giá này đã bao gồm bữa sáng.
+#辨别 · 识别
+辨别|biànbié|Phân biệt đúng sai, thật giả nhờ phân tích, phán đoán (phương hướng, chân tướng, thiện ác).|他能【辨别】真假。|Anh ấy phân biệt được thật giả.
+识别|shíbié|Nhận diện đặc điểm (giọng nói, khuôn mặt, ký hiệu, mã vạch).|手机可以【识别】人脸。|Điện thoại có thể nhận diện khuôn mặt.
+#贯彻 · 履行
+贯彻|guànchè|Quán triệt, thực hiện triệt để (chủ trương, chính sách, tinh thần, nguyên tắc).|各地要【贯彻】执行这项政策。|Các địa phương phải quán triệt thực hiện chính sách này.
+履行|lǚxíng|Thực hiện đầy đủ (nghĩa vụ, hợp đồng, lời hứa, chức trách).|双方都要【履行】合同。|Cả hai bên đều phải thực hiện hợp đồng.
+#筹备 · 准备
+筹备|chóubèi|Trù bị quy mô lớn, lâu dài (hội nghị, lễ kỷ niệm, dự án, tổ chức).|他们正在【筹备】国际会议。|Họ đang trù bị hội nghị quốc tế.
+准备|zhǔnbèi|Chuẩn bị nói chung (công việc hằng ngày, bài vở, hành lý).|我在【准备】明天的考试。|Mình đang chuẩn bị cho kỳ thi ngày mai.
+#澄清 · 阐明
+澄清|chéngqīng|Làm sáng tỏ (tin đồn, hiểu lầm, sự thật), hoặc làm trong nước.|公司发表声明【澄清】事实。|Công ty ra thông cáo làm sáng tỏ sự thật.
+阐明|chǎnmíng|Trình bày rõ ràng (quan điểm, lập trường, đạo lý, nguyên lý).|他在会上【阐明】了自己的立场。|Anh ấy trình bày rõ lập trường của mình tại cuộc họp.
+#弥漫 · 充满
+弥漫|mímàn|Lan tỏa, bao phủ khắp nơi (khói, sương mù, mùi hương, bầu không khí).|空气中【弥漫】着花香。|Không khí tràn ngập hương hoa.
+充满|chōngmǎn|Tràn đầy (niềm tin, hy vọng, tình yêu, sức sống, nước, khí).|他对未来【充满】信心。|Anh ấy tràn đầy niềm tin vào tương lai.
+#剥夺 · 丧失
+剥夺|bōduó|Tước đoạt (quyền lợi, tự do, sinh mạng) do tác nhân bên ngoài ép buộc.|法律不能随便【剥夺】公民的权利。|Pháp luật không được tùy tiện tước đoạt quyền của công dân.
+丧失|sàngshī|Đánh mất hoàn toàn (cơ hội, năng lực, niềm tin, lý trí).|经历失败后,他【丧失】了信心。|Sau thất bại, anh ấy mất hết niềm tin.
+#敏锐 · 敏感
+敏锐|mǐnruì|Sắc bén, nhạy bén (ánh mắt, tư duy, khứu giác, trực giác), nghĩa tích cực.|记者有【敏锐】的观察力。|Nhà báo có khả năng quan sát nhạy bén.
+敏感|mǐngǎn|Nhạy cảm (da, răng, chủ đề, tâm lý, thị trường), dễ bị tác động.|这个话题很【敏感】。|Chủ đề này rất nhạy cảm.
+#崇高 · 高尚
+崇高|chónggāo|Cao cả, thiêng liêng (lý tưởng, mục tiêu, sự nghiệp, tình cảm).|他有一个【崇高】的理想。|Anh ấy có một lý tưởng cao cả.
+高尚|gāoshàng|Cao thượng (phẩm chất, đạo đức, nhân cách, tâm hồn).|他是一个品德【高尚】的人。|Anh ấy là người đạo đức cao thượng.
+#繁琐 · 繁重
+繁琐|fánsuǒ|Rườm rà, phức tạp vụn vặt (thủ tục, quy trình, chi tiết).|办这个证的手续太【繁琐】了。|Thủ tục làm giấy này quá rườm rà.
+繁重|fánzhòng|Nặng nề, vất vả (công việc, nhiệm vụ, gánh nặng).|他每天的工作任务十分【繁重】。|Nhiệm vụ công việc mỗi ngày của anh ấy rất nặng nề.
+#迫切 · 紧迫
+迫切|pòqiè|Bức thiết, khẩn thiết (nhu cầu, mong muốn, nguyện vọng, vấn đề).|我们【迫切】需要解决这个问题。|Chúng ta cần gấp giải quyết vấn đề này.
+紧迫|jǐnpò|Cấp bách, gấp rút (thời gian, tình thế, nhiệm vụ).|离考试只有三天了,时间很【紧迫】。|Còn ba ngày nữa thi, thời gian rất gấp rút.
+#荒谬 · 荒唐
+荒谬|huāngmiù|Phi lý, vô lý (lập luận, quan điểm, lý thuyết, kết luận).|这个观点极其【荒谬】。|Quan điểm này cực kỳ phi lý.
+荒唐|huāngtáng|Hoang đường, lố bịch (hành vi, cuộc sống, lời nói, chuyện bịa đặt).|他年轻时做过不少【荒唐】的事。|Hồi trẻ anh ấy từng làm không ít chuyện lố bịch.
+#微妙 · 细微
+微妙|wēimiào|Vi tế, tế nhị (quan hệ, tình thế, biến hóa) khó nắm bắt, nhạy cảm.|他们两个人的关系非常【微妙】。|Mối quan hệ của hai người họ rất tế nhị.
+细微|xìwēi|Nhỏ bé, chi tiết (sự khác biệt, biến đổi, động tác) rất nhỏ.|这两张图只有【细微】的差别。|Hai bức hình này chỉ khác nhau rất nhỏ.
+#索性 · 干脆
+索性|suǒxìng|Dứt khoát, thôi thì (bỏ do dự, làm luôn một lựa chọn cực đoan).|既然睡不着,我【索性】起来看书。|Đã không ngủ được thì thôi dậy đọc sách luôn.
+干脆|gāncuì|Dứt khoát, thẳng thắn; còn là tính từ chỉ tính cách, lời nói gọn gàng.|他说话很【干脆】。|Anh ấy nói chuyện rất dứt khoát.
+#未免 · 难免
+未免|wèimiǎn|Không khỏi, có phần (đánh giá hơi quá đà, ý không tán thành).|这样说【未免】太武断了。|Nói vậy không khỏi hơi võ đoán.
+难免|nánmiǎn|Khó tránh khỏi (sự việc khách quan dễ xảy ra theo lẽ thường).|第一次做,【难免】出错。|Lần đầu làm, khó tránh khỏi sai sót.
+#迟早 · 早晚
+迟早|chízǎo|Sớm muộn gì cũng (kết quả tất yếu); chỉ là phó từ.|真相【迟早】会被揭穿。|Sự thật sớm muộn cũng bị phơi bày.
+早晚|zǎowǎn|Sớm muộn gì cũng (phó từ); còn là danh từ chỉ sáng và tối.|这里【早晚】温差很大。|Ở đây chênh lệch nhiệt độ sáng tối rất lớn.
+#公然 · 公开
+公然|gōngrán|Công khai, trắng trợn (thường nghĩa xấu: trắng trợn vi phạm, nói dối).|他【公然】撒谎。|Anh ta trắng trợn nói dối.
+公开|gōngkāi|Công khai (trung tính: công bố thông tin, xét xử công khai).|学校【公开】了比赛结果。|Nhà trường công bố kết quả cuộc thi.
+#生产 · 制造 · 制作 · 创造
+生产|shēngchǎn|Sản xuất hàng loạt (lương thực, hàng hóa, quy mô nông nghiệp, công nghiệp).|这个地区主要【生产】茶叶。|Vùng này chủ yếu sản xuất trà.
+制造|zhìzào|Chế tạo (máy móc, thiết bị, công nghiệp); nghĩa bóng: gây ra, tạo ra điều không hay (tiếng ồn, rắc rối).|请不要在图书馆里【制造】噪音。|Xin đừng gây ra tiếng ồn trong thư viện.
+制作|zhìzuò|Làm, chế tác (phim, video, món ăn, thủ công, mô hình), thiên về tay nghề, kỹ thuật.|他们正在【制作】一部纪录片。|Họ đang làm một bộ phim tài liệu.
+创造|chuàngzào|Sáng tạo ra cái chưa từng có (giá trị, kỳ tích, điều kiện, kỷ lục).|年轻人应该为社会【创造】价值。|Người trẻ nên tạo ra giá trị cho xã hội.
+#疗效 · 效果 · 效率 · 效益 · 效力
+疗效|liáoxiào|Hiệu quả điều trị (thuốc, phương pháp chữa bệnh); chỉ dùng trong y học.|医生说这种新药的【疗效】还需要临床试验来验证。|Bác sĩ nói hiệu quả điều trị của thuốc mới này còn cần thử nghiệm lâm sàng để kiểm chứng.
+效果|xiàoguǒ|Hiệu quả, kết quả đạt được (nghĩa chung: quảng cáo, học tập, biện pháp, âm thanh).|这个广告的【效果】不太好,没有多少人看。|Hiệu quả của quảng cáo này không tốt, chẳng mấy người xem.
+效率|xiàolǜ|Hiệu suất, năng suất (tốc độ làm việc so với thời gian, công sức bỏ ra).|他的工作【效率】太低,一天只做完一件事。|Hiệu suất làm việc của anh ấy quá thấp, một ngày chỉ xong một việc.
+效益|xiàoyì|Lợi ích, hiệu quả kinh tế (lợi nhuận so với chi phí bỏ ra).|这个项目的经济【效益】很好,一年就赚回了成本。|Hiệu quả kinh tế của dự án này rất tốt, một năm đã thu hồi vốn.
+效力|xiàolì|Hiệu lực (pháp luật, hợp đồng, thuốc men, tác dụng kéo dài bao lâu).|这份合同已经过期,没有法律【效力】了。|Hợp đồng này đã hết hạn, không còn hiệu lực pháp lý.
+#利益 · 利息 · 利润 · 好处 · 福利
+利益|lìyì|Lợi ích (quyền lợi, thiệt hơn của cá nhân, tập thể, quốc gia; nghĩa trừu tượng, hay đi với 保护, 损害, 个人, 国家).|这种做法会损害消费者的【利益】。|Cách làm này sẽ gây hại cho lợi ích của người tiêu dùng.
+好处|hǎochu|Điều có lợi, cái lợi mang lại cho mình (khẩu ngữ); cũng hàm ý lợi lộc, chút ân huệ.|他请你吃饭,肯定是想从你这儿得点儿【好处】。|Anh ta mời bạn ăn cơm chắc chắn là muốn kiếm chút lợi lộc từ bạn.
+福利|fúlì|Phúc lợi (chế độ đãi ngộ của công ty, nhà nước: bảo hiểm, nghỉ phép, ăn trưa).|这家公司的【福利】很好,有五险一金和免费午餐。|Phúc lợi của công ty này rất tốt, có bảo hiểm và bữa trưa miễn phí.
+利润|lìrùn|Lợi nhuận (số tiền lãi thu về sau khi trừ chi phí).|这家店一个月的【利润】有两万块。|Cửa hàng này một tháng lãi hai vạn tệ.
+利息|lìxī|Tiền lãi, lãi suất (tiền gửi ngân hàng, tiền vay); chỉ liên quan đến tiền gửi, tiền vay.|把钱存进银行,每年可以拿到一些【利息】。|Gửi tiền vào ngân hàng, mỗi năm có thể nhận được một ít tiền lãi.
+#收入 · 工资 · 奖金 · 补贴
+收入|shōurù|Thu nhập (tổng số tiền kiếm được từ mọi nguồn: lương, kinh doanh, đầu tư).|他的月【收入】不稳定,有时多有时少。|Thu nhập hàng tháng của anh ấy không ổn định, có tháng nhiều có tháng ít.
+工资|gōngzī|Tiền lương (khoản cố định công ty trả cho người lao động theo tháng hoặc theo giờ).|公司每月十号发【工资】。|Công ty phát lương vào ngày mùng mười hàng tháng.
+奖金|jiǎngjīn|Tiền thưởng (khoản thêm ngoài lương do thành tích tốt hoặc cuối năm).|年底公司给表现好的员工发了一笔【奖金】。|Cuối năm công ty phát một khoản tiền thưởng cho nhân viên làm tốt.
+补贴|bǔtiē|Trợ cấp, phụ cấp (tiền hỗ trợ thêm từ nhà nước hoặc công ty cho một mục đích cụ thể).|政府给农民发放种粮【补贴】。|Chính phủ phát trợ cấp trồng lúa cho nông dân.
+#成本 · 费用 · 开销 · 价格 · 价值
+成本|chéngběn|Chi phí sản xuất, giá thành (số tiền bỏ ra để làm ra sản phẩm hoặc kinh doanh).|为了降低生产【成本】,工厂换用了新机器。|Để giảm chi phí sản xuất, nhà máy đã đổi sang máy mới.
+费用|fèiyòng|Khoản phí, chi phí phải trả cho một việc cụ thể (học phí, viện phí, phí dịch vụ).|这家医院的挂号【费用】是十块。|Phí đăng ký khám ở bệnh viện này là mười tệ.
+开销|kāixiāo|Chi tiêu, khoản tiêu hằng ngày (khẩu ngữ: tiền ăn, ở, sinh hoạt).|大城市的日常【开销】很大,房租加吃饭每月要六千。|Chi tiêu hằng ngày ở thành phố lớn rất cao, tiền nhà cộng tiền ăn mỗi tháng hết sáu nghìn.
+价格|jiàgé|Giá cả, giá bán của hàng hóa (số tiền người mua phải trả).|最近猪肉的【价格】涨了不少。|Gần đây giá thịt heo tăng khá nhiều.
+价值|jiàzhí|Giá trị (mức độ đáng giá, có ý nghĩa của một vật hoặc việc, không chỉ là tiền).|这幅画很有收藏【价值】。|Bức tranh này rất có giá trị sưu tầm.
+#利息 · 利率
+利息|lìxī|Tiền lãi (số tiền cụ thể nhận được hoặc phải trả).|这笔贷款一年的【利息】是三千块。|Tiền lãi của khoản vay này một năm là ba nghìn tệ.
+利率|lìlǜ|Lãi suất (tỉ lệ phần trăm, thường tính theo năm).|银行把贷款【利率】从5%降到了4%。|Ngân hàng hạ lãi suất cho vay từ 5% xuống 4%.
+#利率 · 汇率 · 税率 · 比例 · 概率
+利率|lìlǜ|Lãi suất (tỉ lệ tiền lãi so với tiền gốc, tính theo năm hoặc tháng).|买房贷款要先看银行的【利率】高不高。|Vay mua nhà trước hết phải xem lãi suất của ngân hàng cao hay không.
+汇率|huìlǜ|Tỷ giá hối đoái (tỉ lệ đổi giữa hai loại tiền tệ).|今天人民币对美元的【汇率】是七点二。|Hôm nay tỷ giá nhân dân tệ so với đô la Mỹ là 7,2.
+税率|shuìlǜ|Thuế suất (tỉ lệ thuế phải nộp trên thu nhập, hàng hóa).|个人所得税的【税率】按收入高低而不同。|Thuế suất thuế thu nhập cá nhân khác nhau tùy mức thu nhập.
+比例|bǐlì|Tỉ lệ, tỷ trọng giữa hai hay nhiều phần (nam nữ, thành phần, bản đồ); nghĩa chung, không riêng tiền.|这个班男生和女生的【比例】是一比二。|Tỉ lệ nam và nữ trong lớp này là một trên hai.
+概率|gàilǜ|Xác suất (khả năng một sự việc xảy ra, thường tính bằng phần trăm).|明天下雨的【概率】只有百分之十。|Xác suất ngày mai có mưa chỉ có mười phần trăm.
+`;
+var BASE = (function () {
+  var groups = [], cur = null;
+  RAW.split("\n").forEach(function (line) {
+    line = line.trim(); if (!line) return;
+    if (line.charAt(0) === "#") { cur = { g: line.slice(1), items: [] }; groups.push(cur); return; }
+    var p = line.split("|");
+    cur.items.push({ han: p[0], py: p[1], note: p[2], s: p[3], t: p[4] || "" });
+  });
+  var out = [];
+  groups.forEach(function (gr) {
+    var words = [], seen = {};
+    gr.items.forEach(function (it) { if (!seen[it.han]) { seen[it.han] = 1; words.push(it); } });
+    gr.items.forEach(function (it) {
+      var opts = [it].concat(words.filter(function (w) { return w.han !== it.han; })).map(function (w) { return [w.han, w.py, w.note, w.s, w.t]; });
+      out.push([0, gr.g, it.s.replace(/【[^】]*】/, "＿＿"), it.t, opts]);
+    });
+  });
+  return out;
+})();
+
+var KEY = "gan-nghia-custom-v2";
+var custom = [];
+try {
+  custom = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (!Array.isArray(custom)) {
+    var oldList = JSON.parse(localStorage.getItem("gan-nghia-custom-v1") || "[]") || [];
+    custom = oldList.map(function (a) { return [1].concat(a); });
+  }
+} catch (e) { custom = []; }
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(custom)); } catch (e) {} }
+
+function toQ(a, isCustom) { return { l: a[0], g: a[1], s: a[2], t: a[3], o: a[4], c: !!isCustom }; }
+function allQ() {
+  var out = BASE.map(function (a) { return toQ(a, false); });
+  custom.forEach(function (a) { out.push(toQ(a, true)); });
+  return out;
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+var S = { group: "all", queue: [], pos: 0, score: 0, picked: null, order: [], wrong: [], done: false };
+S.py = true;
+try { if (localStorage.getItem("gan-nghia-py") === "0") S.py = false; } catch (e) {}
+var P = document.getElementById("panel-practice");
+
+/* Pinyin: thư viện pinyin-pro đọc cả câu, riêng từ đang học dùng pinyin đã ghi trong dữ liệu để không đọc sai chữ nhiều âm (như 还 huán, 得 děi). */
+function pyText(t) {
+  t = String(t || "").replace(/\s+/g, "");
+  if (!t) return "";
+  try { return window.pinyinPro ? window.pinyinPro.pinyin(t, { toneType: "symbol" }) : ""; } catch (e) { return ""; }
+}
+function pyWord(o) { return String((o && o[1]) || pyText(o && o[0]) || "").split(" / ")[0]; }
+function pySentence(before, wordPy, after) {
+  var out = [pyText(before), wordPy, pyText(after)].filter(Boolean).join(" ");
+  return out.replace(/\s+([,.!?;:，。！？、；：])/g, "$1").replace(/\s{2,}/g, " ").trim();
+}
+
+function pool() { var a = allQ(); return S.group === "all" ? a : a.filter(function (q) { return q.g === S.group; }); }
+function begin(list) {
+  if (S.group !== "all" && groups().indexOf(S.group) < 0) S.group = "all";
+  S.queue = shuffle((list || pool()).slice()); S.pos = 0; S.score = 0; S.picked = null; S.wrong = []; S.done = false;
+  prepare(); renderPractice();
+}
+function prepare() {
+  var q = S.queue[S.pos]; if (!q) return;
+  S.order = shuffle(q.o.map(function (_, i) { return i; })); S.picked = null;
+}
+function groups() { var seen = [], a = allQ(); a.forEach(function (q) { if (seen.indexOf(q.g) < 0) seen.push(q.g); }); return seen; }
+
+function sentenceHTML(q) {
+  var parts = q.s.split("＿＿"), cls = "blank", fill = "";
+  if (S.picked !== null) { fill = esc(q.o[0][0]); cls += S.picked === 0 ? " ok" : " bad"; if (S.picked !== 0) fill = esc(q.o[S.picked][0]); }
+  var out = "";
+  for (var i = 0; i < parts.length; i++) {
+    out += esc(parts[i]);
+    if (i < parts.length - 1) out += '<span class="' + cls + '">' + fill + "</span>";
+  }
+  return out;
+}
+
+function exHTML(o) {
+  if (!o[3]) return "";
+  var zh = esc(o[3]).replace(/【([^】]*)】/, '<b class="hl">$1</b>');
+  var pz = "";
+  if (S.py && window.pinyinPro) {
+    var mm = String(o[3]).match(/^([\s\S]*?)【([^】]*)】([\s\S]*)$/);
+    pz = mm ? pySentence(mm[1], pyWord(o), mm[3]) : pyText(o[3]);
+  }
+  return '<div class="ex"><span class="zh">' + zh + "</span>" + (pz ? '<span class="pz">' + esc(pz) + "</span>" : "") + (o[4] ? '<span class="vi">' + esc(o[4]) + "</span>" : "") + "</div>";
+}
+
+function renderPractice() {
+  var lvl = allQ(), gs = groups(), h = "";
+  h += '<div style="display:flex;flex-direction:column;gap:14px">';
+  h += '<div class="field"><label for="grp-sel" class="hint">Chọn nhóm từ gần nghĩa</label><select id="grp-sel"><option value="all"' + (S.group === "all" ? " selected" : "") + ">Tất cả nhóm (" + lvl.length + " câu)</option>";
+  gs.forEach(function (g) {
+    var n = lvl.filter(function (q) { return q.g === g; }).length;
+    h += '<option value="' + esc(g) + '"' + (S.group === g ? " selected" : "") + ">" + esc(g) + " (" + n + ")</option>";
+  });
+  h += "</select></div>";
+  h += '<label class="tgl"><input type="checkbox" id="py-tgl"' + (S.py ? " checked" : "") + "> Hiện pinyin trong câu</label>";
+
+  if (!S.queue.length) { h += '<section class="card"><p>Nhóm này chưa có câu hỏi. Hãy thêm câu hỏi ở tab bên cạnh.</p></section></div>'; P.innerHTML = h; return; }
+
+  if (S.done) {
+    h += '<section class="card"><div class="gtag">Kết quả</div><div class="big">' + S.score + " / " + S.queue.length + "</div>";
+    h += "<p style='margin:0'>" + (S.wrong.length ? "Bạn sai " + S.wrong.length + " câu. Làm lại các câu sai để nhớ lâu hơn." : "Bạn đúng hết. Thử nhóm khác nhé.") + "</p>";
+    h += '<div class="row"><button class="btn" id="again">Làm lại từ đầu</button>';
+    if (S.wrong.length) h += '<button class="btn ghost" id="redo-wrong">Luyện lại ' + S.wrong.length + " câu sai</button>";
+    h += "</div></section></div>"; P.innerHTML = h; return;
+  }
+
+  var q = S.queue[S.pos], total = S.queue.length, answered = S.pos + (S.picked !== null ? 1 : 0);
+  h += '<div class="bar"><span>Câu ' + (S.pos + 1) + "/" + total + "</span><span>Đúng " + S.score + '</span><div class="progress" aria-hidden="true"><i style="width:' + Math.round(answered / total * 100) + '%"></i></div></div>';
+  h += '<section class="card"><div class="gtag">' + esc(q.g) + "</div>";
+  h += '<p class="sentence">' + sentenceHTML(q) + "</p>";
+  if (S.py && window.pinyinPro) {
+    var cut = q.s.split("＿＿"), fillPy = S.picked !== null ? pyWord(q.o[S.picked]) : "＿＿";
+    var sp = pySentence(cut[0], fillPy, cut.slice(1).join("＿＿"));
+    if (sp) h += '<p class="pinyin">' + esc(sp) + "</p>";
+  }
+  if (q.t) h += '<p class="trans">' + esc(q.t) + "</p>";
+  h += '<div class="opts" role="group" aria-label="Đáp án">';
+  S.order.forEach(function (i) {
+    var o = q.o[i], c = "opt";
+    if (S.picked !== null) { if (i === 0) c += " ok"; else if (i === S.picked) c += " bad"; else c += " dim"; }
+    h += '<button class="' + c + '" data-i="' + i + '"' + (S.picked !== null ? " disabled" : "") + '><span class="han">' + esc(o[0]) + '</span><span class="py">' + esc(o[1] || "") + "</span></button>";
+  });
+  h += "</div>";
+
+  if (S.picked !== null) {
+    var right = S.picked === 0;
+    h += '<div class="verdict ' + (right ? "ok" : "bad") + '" role="status">' + (right ? "Đúng rồi!" : "Chưa đúng. Đáp án là " + esc(q.o[0][0])) + "</div>";
+    h += '<div class="gtag" style="margin-top:4px">Phân biệt cách dùng</div><ul class="notes">';
+    var idx = q.o.map(function (_, i) { return i; });  /* đáp án đúng luôn đứng đầu, các từ còn lại theo sau */
+    idx.forEach(function (i) {
+      var o = q.o[i];
+      h += '<li class="note' + (i === 0 ? " correct" : "") + '"><div>' + (i === 0 ? '<span class="tag">Đáp án</span><br>' : "") + '<span class="w">' + esc(o[0]) + '</span><span class="py">' + esc(o[1] || "") + "</span></div><div class=\"nb\"><p>" + (o[2] ? esc(o[2]) : '<span class="hint">Chưa có giải thích.</span>') + "</p>" + exHTML(o) + "</div></li>";
+    });
+    h += "</ul>";
+    h += '<button class="btn" id="next">' + (S.pos + 1 < total ? "Câu tiếp theo" : "Xem kết quả") + "</button>";
+  }
+  h += "</section></div>";
+  P.innerHTML = h;
+  if (S.picked !== null) { var n = document.getElementById("next"); if (n) n.focus({ preventScroll: true }); }
+}
+
+P.addEventListener("click", function (e) {
+  var t = e.target.closest("button"); if (!t) return;
+  if (t.classList.contains("opt") && S.picked === null) {
+    var i = +t.getAttribute("data-i"); S.picked = i;
+    if (i === 0) S.score++; else S.wrong.push(S.queue[S.pos]);
+    renderPractice(); return;
+  }
+  if (t.id === "next") {
+    if (S.pos + 1 < S.queue.length) { S.pos++; prepare(); } else { S.done = true; }
+    renderPractice(); window.scrollTo(0, 0); return;
+  }
+  if (t.id === "again") { begin(); return; }
+  if (t.id === "redo-wrong") { begin(S.wrong); return; }
+});
+
+P.addEventListener("change", function (e) {
+  if (e.target.id === "py-tgl") { S.py = e.target.checked; try { localStorage.setItem("gan-nghia-py", S.py ? "1" : "0"); } catch (x) {} renderPractice(); var tg = document.getElementById("py-tgl"); if (tg) tg.focus(); return; }
+  if (e.target.id === "grp-sel") { S.group = e.target.value; begin(); var s = document.getElementById("grp-sel"); if (s) s.focus(); }
+});
+
+/* Tabs */
+var tabP = document.getElementById("tab-practice"), tabA = document.getElementById("tab-add");
+var panP = document.getElementById("panel-practice"), panA = document.getElementById("panel-add");
+function showTab(which) {
+  var add = which === "add";
+  tabP.setAttribute("aria-selected", String(!add)); tabA.setAttribute("aria-selected", String(add));
+  panP.hidden = add; panA.hidden = !add;
+}
+tabP.addEventListener("click", function () { showTab("practice"); });
+tabA.addEventListener("click", function () { showTab("add"); });
+
+/* Form */
+var rows = document.getElementById("rows"), msg = document.getElementById("form-msg"), rid = 0;
+function addRow(focus) {
+  var n = rid++;
+  var d = document.createElement("div"); d.className = "orow";
+  d.innerHTML = '<input type="radio" name="correct" id="o-r-' + n + '" value="' + n + '" aria-label="Đáp án đúng">' +
+    '<div class="fields">' +
+    '<div class="field"><label for="o-h-' + n + '" class="hint">Chữ Hán</label><input type="text" id="o-h-' + n + '" autocomplete="off"></div>' +
+    '<div class="field"><label for="o-p-' + n + '" class="hint">Pinyin</label><input type="text" id="o-p-' + n + '" autocomplete="off"></div>' +
+    '<div class="field wide"><label for="o-n-' + n + '" class="hint">Giải thích cách dùng</label><textarea id="o-n-' + n + '" rows="2"></textarea></div>' +
+    '<button type="button" class="rm" data-rm="1">Xóa đáp án này</button></div>';
+  d.setAttribute("data-n", n);
+  rows.appendChild(d);
+  if (focus) document.getElementById("o-h-" + n).focus();
+}
+function resetForm() {
+  rows.innerHTML = ""; rid = 0; addRow(); addRow(); addRow();
+  document.getElementById("o-r-0").checked = true;
+  ["f-sentence", "f-trans"].forEach(function (id) { document.getElementById(id).value = ""; });
+}
+document.getElementById("add-row").addEventListener("click", function () { addRow(true); });
+rows.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-rm]"); if (!b) return;
+  if (rows.children.length <= 2) { say("Cần ít nhất 2 đáp án.", "err"); return; }
+  b.closest(".orow").remove();
+});
+function say(t, k) { msg.textContent = t; msg.className = "msg " + (k || ""); }
+
+document.getElementById("qform").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var s = document.getElementById("f-sentence").value.trim().replace(/[＿_]{2,}/g, "＿＿");
+  if (s.indexOf("＿＿") < 0) { say("Câu cần có chỗ trống: gõ ＿＿ hoặc __ ở vị trí cần điền.", "err"); return; }
+  var opts = [], correct = -1, checked = rows.querySelector('input[type="radio"]:checked');
+  Array.prototype.forEach.call(rows.children, function (d) {
+    var n = d.getAttribute("data-n"), han = document.getElementById("o-h-" + n).value.trim();
+    if (!han) return;
+    var item = [han, document.getElementById("o-p-" + n).value.trim(), document.getElementById("o-n-" + n).value.trim()];
+    if (checked && checked.value === n) correct = opts.length;
+    opts.push(item);
+  });
+  if (opts.length < 2) { say("Cần điền chữ Hán cho ít nhất 2 đáp án.", "err"); return; }
+  if (correct < 0) { say("Hãy chọn nút tròn ở đáp án đúng (đáp án đó phải có chữ Hán).", "err"); return; }
+  var right = opts.splice(correct, 1)[0]; opts.unshift(right);
+  var g = document.getElementById("f-group").value.trim() || "Câu của tôi";
+  custom.push([0, g, s, document.getElementById("f-trans").value.trim(), opts]);
+  persist(); resetForm(); say("Đã lưu câu hỏi. Quay lại tab Luyện tập để làm thử.", "good");
+  renderCustom(); begin();
+});
+
+function renderCustom() {
+  var el = document.getElementById("custom-list"), c = document.getElementById("custom-count");
+  c.textContent = custom.length ? "(" + custom.length + ")" : "";
+  tabA.textContent = custom.length ? "Thêm câu hỏi (" + custom.length + ")" : "Thêm câu hỏi";
+  if (!custom.length) { el.innerHTML = '<p class="hint" style="margin:0">Chưa có câu nào. Các câu bạn thêm sẽ hiện ở đây.</p>'; return; }
+  el.innerHTML = custom.map(function (a, i) {
+    return '<div class="item"><span>' + esc(a[2]) + "<small>" + esc(a[1]) + " · " + a[4].length + ' đáp án</small></span><button class="del" data-del="' + i + '">Xóa</button></div>';
+  }).join("");
+}
+document.getElementById("custom-list").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-del]"); if (!b) return;
+  if (!b.classList.contains("sure")) { b.classList.add("sure"); b.textContent = "Bấm lần nữa để xóa"; return; }
+  custom.splice(+b.getAttribute("data-del"), 1); persist(); renderCustom(); begin();
+});
+
+resetForm(); renderCustom(); begin();
+</script>
+
+</body></html>
